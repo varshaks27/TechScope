@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ topic.name }} | TechScope</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">Tech<span>Scope.</span></a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/blog">Explore</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+    </nav>
+    <a href="/blog" class="nav-button">Explore More ↗</a>
+</header>
+
+<section class="section">
+    <a href="/blog" class="text-link">← Back to Explore</a>
+
+    <div style="margin-top:40px">
+        <span class="eyebrow">TECHSCOPE TOPIC</span>
+        <h1 style="font-size:45px;margin:20px 0">{{ topic.icon }} {{ topic.name }}</h1>
+        <p style="color:#66677a;line-height:1.9;max-width:650px">
+            {{ topic.description }}
+        </p>
+    </div>
+
+    <div class="section-heading" style="margin-top:60px">
+        <h2>Articles in this topic</h2>
+    </div>
+
+    <div class="article-grid">
+        {% for slug, article in topic_articles.items() %}
+        <article class="article-card">
+            <div class="article-image ai-image">
+                <span>{{ article.category }}</span>
+                <div class="image-symbol">✳</div>
+            </div>
+            <div class="article-info">
+                <span class="article-meta">{{ article.read_time }}</span>
+                <h3>{{ article.title }}</h3>
+                <p>{{ article.excerpt }}</p>
+                <a href="{{ url_for('article', slug=slug) }}" class="read-link">
+                    Read article →
+                </a>
+            </div>
+        </article>
+        {% else %}
+        <p>More articles on this topic are coming soon.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<footer class="footer">
+    <a href="/" class="logo">Tech<span>Scope.</span></a>
+    <p>Technology Explained. Skills Empowered.</p>
+</footer>
+
+</body>
+</html>

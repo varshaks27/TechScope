@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechScope | Technology Explained</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            Tech<span>Scope.</span>
+        </a>
+
+        <nav>
+            <a href="{{ url_for('home') }}" class="active">Home</a>
+            <a href="{{ url_for('blog') }}">Explore</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+        </nav>
+
+        <a href="{{ url_for('blog') }}" class="nav-button">
+            Read Articles ↗
+        </a>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                ✦ YOUR DAILY DOSE OF TECHNOLOGY
+            </span>
+
+            <h1>
+                Understand Tech.<br>
+                <span>Think Beyond.</span>
+            </h1>
+
+            <p>
+                Explore ideas, discover emerging technologies,
+                and stay informed about the digital world.
+                Knowledge starts here.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('blog') }}" class="primary-button">
+                    Explore Articles →
+                </a>
+
+                <a href="{{ url_for('about') }}" class="secondary-button">
+                    Discover TechScope
+                </a>
+
+            </div>
+
+            <div class="hero-note">
+                <span>✦</span>
+                Technology · Innovation · Knowledge
+            </div>
+
+        </div>
+
+
+        <!-- HERO ILLUSTRATION -->
+
+        <div class="hero-visual">
+
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+
+            <div class="visual-card">
+
+                <span class="visual-icon">⌘</span>
+
+                <h3>Explore the Future</h3>
+
+                <p>Ideas that shape tomorrow.</p>
+
+                <div class="visual-line"></div>
+
+                <span class="visual-tag">
+                    TECHNOLOGY / 2026
+                </span>
+
+            </div>
+
+            <div class="floating-card floating-one">
+                ✦ Artificial Intelligence
+            </div>
+
+            <div class="floating-card floating-two">
+                &lt;/&gt; Development
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TOPICS SECTION -->
+
+    <section class="categories section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="eyebrow">
+                    EXPLORE THE WORLD OF TECH
+                </span>
+
+                <h2>
+                    Topics that <span>matter.</span>
+                </h2>
+
+            </div>
+
+            <a href="{{ url_for('blog') }}" class="text-link">
+                View all topics →
+            </a>
+
+        </div>
+
+
+        <div class="category-grid">
+
+            <a href="{{ url_for('topic', slug='artificial-intelligence') }}"
+               class="category-card">
+
+                <span>✧</span>
+
+                <h3>Artificial Intelligence</h3>
+
+                <p>
+                    Discover intelligent technologies.
+                </p>
+
+            </a>
+
+
+            <a href="{{ url_for('topic', slug='python-development') }}"
+               class="category-card">
+
+                <span>⌘</span>
+
+                <h3>Python Development</h3>
+
+                <p>
+                    Learn programming and development.
+                </p>
+
+            </a>
+
+
+            <a href="{{ url_for('topic', slug='data-analytics') }}"
+               class="category-card">
+
+                <span>◈</span>
+
+                <h3>Data Analytics</h3>
+
+                <p>
+                    Turn information into insights.
+                </p>
+
+            </a>
+
+
+            <a href="{{ url_for('topic', slug='cybersecurity') }}"
+               class="category-card">
+
+                <span>⬡</span>
+
+                <h3>Cybersecurity</h3>
+
+                <p>
+                    Understand digital security.
+                </p>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED ARTICLES -->
+
+    <section class="featured section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="eyebrow">
+                    HANDPICKED FOR YOU
+                </span>
+
+                <h2>
+                    Featured <span>stories.</span>
+                </h2>
+
+            </div>
+
+            <a href="{{ url_for('blog') }}" class="text-link">
+                Explore all articles →
+            </a>
+
+        </div>
+
+
+        <div class="article-grid">
+
+
+            <!-- ARTICLE 1 -->
+
+            <article class="article-card">
+
+                <div class="article-image ai-image">
+
+                    <span>AI & INNOVATION</span>
+
+                    <div class="image-symbol">
+                        ✳
+                    </div>
+
+                </div>
+
+                <div class="article-info">
+
+                    <span class="article-meta">
+                        8 MIN READ · TECHNOLOGY
+                    </span>
+
+                    <h3>
+                        Artificial Intelligence and the Future of Everyday Work
+                    </h3>
+
+                    <p>
+                        Discover how intelligent systems are changing
+                        the way we live and work.
+                    </p>
+
+                    <a href="{{ url_for('article', slug='artificial-intelligence-future') }}"
+                       class="read-link">
+                        Read article →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- ARTICLE 2 -->
+
+            <article class="article-card">
+
+                <div class="article-image python-image">
+
+                    <span>DEVELOPMENT</span>
+
+                    <div class="image-symbol">
+                        Py
+                    </div>
+
+                </div>
+
+                <div class="article-info">
+
+                    <span class="article-meta">
+                        6 MIN READ · PYTHON
+                    </span>
+
+                    <h3>
+                        Getting Started with Python Web Development
+                    </h3>
+
+                    <p>
+                        Explore the foundations of building
+                        web applications using Python.
+                    </p>
+
+                    <a href="{{ url_for('article', slug='python-web-development') }}"
+                       class="read-link">
+                        Read article →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- ARTICLE 3 -->
+
+            <article class="article-card">
+
+                <div class="article-image data-image">
+
+                    <span>DATA & INSIGHTS</span>
+
+                    <div class="image-symbol">
+                        ◫
+                    </div>
+
+                </div>
+
+                <div class="article-info">
+
+                    <span class="article-meta">
+                        7 MIN READ · ANALYTICS
+                    </span>
+
+                    <h3>
+                        Why Data Analytics Matters in Modern Business
+                    </h3>
+
+                    <p>
+                        Understand how data helps organizations
+                        make better decisions.
+                    </p>
+
+                    <a href="{{ url_for('article', slug='data-analytics-business') }}"
+                       class="read-link">
+                        Read article →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- NEWSLETTER SECTION -->
+
+    <section class="newsletter section">
+
+        <div>
+
+            <span class="eyebrow">
+                STAY CURIOUS
+            </span>
+
+            <h2>
+                There's always something
+                <span>new to discover.</span>
+            </h2>
+
+            <p>
+                Subscribe to receive updates and explore
+                technology, one article at a time.
+            </p>
+
+        </div>
+
+        <div class="newsletter-form">
+
+            <form method="POST"
+                  action="{{ url_for('subscribe') }}">
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    aria-label="Email address"
+                    required
+                >
+
+                <button type="submit" class="primary-button">
+                    Subscribe →
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            Tech<span>Scope.</span>
+        </a>
+
+        <p>
+            Technology Explained. Skills Empowered.
+        </p>
+
+        <p class="copyright">
+            © 2026 TechScope. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,106 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | TechScope{% endblock %}
+
+{% block content %}
+<section class="admin-section">
+    <div class="container">
+
+        <div class="admin-heading">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Manage your TechScope website.</p>
+            </div>
+            <a href="{{ url_for('admin_logout') }}" class="admin-button">Logout</a>
+        </div>
+
+        <div class="admin-stats">
+            <div class="stat-card">
+                <h2>{{ articles|length }}</h2>
+                <p>Total Articles</p>
+            </div>
+            <div class="stat-card">
+                <h2>{{ contacts|length }}</h2>
+                <p>Contact Messages</p>
+            </div>
+            <div class="stat-card">
+                <h2>{{ subscribers|length }}</h2>
+                <p>Subscribers</p>
+            </div>
+        </div>
+
+        <div class="admin-heading">
+            <h2>Articles</h2>
+            <a href="{{ url_for('admin_new_article') }}" class="admin-button">
+                + Add Article
+            </a>
+        </div>
+
+        <div class="admin-table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for article in articles %}
+                    <tr>
+                        <td>{{ article['title'] }}</td>
+                        <td>{{ article['topic_slug'] }}</td>
+                        <td>
+                            {% if article['published'] %}
+                                Published
+                            {% else %}
+                                Draft
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('admin_edit_article', article_id=article['id']) }}">
+                                Edit
+                            </a>
+
+                            <form method="POST"
+                                  action="{{ url_for('admin_delete_article', article_id=article['id']) }}"
+                                  onsubmit="return confirm('Delete this article?');">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">No articles available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Contact Messages</h2>
+        {% for contact in contacts %}
+            <div class="admin-message">
+                <strong>{{ contact['name'] }}</strong>
+                <p>{{ contact['email'] }}</p>
+                <p>{{ contact['message'] }}</p>
+            </div>
+        {% else %}
+            <p>No contact messages yet.</p>
+        {% endfor %}
+
+        <h2>Newsletter Subscribers</h2>
+        {% for subscriber in subscribers %}
+            <div class="admin-message">
+                {{ subscriber['email'] }}
+            </div>
+        {% else %}
+            <p>No subscribers yet.</p>
+        {% endfor %}
+
+    </div>
+</section>
+{% endblock %}

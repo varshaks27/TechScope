@@ -1,0 +1,25 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Login | TechScope{% endblock %}
+
+{% block content %}
+<section class="admin-section">
+    <div class="admin-card">
+        <h1>Admin Login</h1>
+        <p>Sign in to manage TechScope articles.</p>
+
+        <form method="POST">
+            <label>Username</label>
+            <input type="text" name="username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <a href="{{ url_for('index') }}">Back to Home</a>
+    </div>
+</section>
+{% endblock %}

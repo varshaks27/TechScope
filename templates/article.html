@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ article.title }} | TechScope</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .article-content {
+            max-width: 850px;
+            margin: auto;
+        }
+        .article-content h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.2;
+            margin: 25px 0;
+        }
+        .article-body {
+            margin-top: 45px;
+        }
+        .article-body h2 {
+            margin: 35px 0 15px;
+            font-size: 25px;
+        }
+        .article-body p {
+            color: #66677a;
+            line-height: 2;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">Tech<span>Scope.</span></a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/blog">Explore</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+    </nav>
+    <a href="/blog" class="nav-button">More Articles ↗</a>
+</header>
+
+<section class="section article-content">
+
+    <a href="/blog" class="text-link">← Back to Articles</a>
+
+    <div style="margin-top:40px">
+        <span class="eyebrow">{{ article.category }}</span>
+
+        <h1>{{ article.title }}</h1>
+
+        <p style="color:#888">
+            TechScope Editorial · {{ article.read_time }}
+        </p>
+
+        <div class="article-image ai-image"
+             style="height:250px;margin-top:35px;border-radius:18px">
+            <span>{{ article.category }}</span>
+            <div class="image-symbol">✳</div>
+        </div>
+    </div>
+
+    <div class="article-body">
+        {% for section in article.content %}
+        <h2>{{ section.heading }}</h2>
+        <p>{{ section.body }}</p>
+        {% endfor %}
+    </div>
+
+    <div style="margin-top:60px">
+        <a href="/blog" class="primary-button">Explore More Articles →</a>
+    </div>
+
+</section>
+
+<footer class="footer">
+    <a href="/" class="logo">Tech<span>Scope.</span></a>
+    <p>Technology Explained. Skills Empowered.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Article | TechScope{% endblock %}
+
+{% block content %}
+<section class="admin-section">
+    <div class="admin-card admin-form-card">
+
+        <h1>{{ heading }}</h1>
+
+        <form method="POST">
+
+            <label>Article Title</label>
+            <input type="text" name="title"
+                   value="{{ article['title'] if article else '' }}"
+                   required>
+
+            <label>URL Slug</label>
+            <input type="text" name="slug"
+                   value="{{ article['slug'] if article else '' }}"
+                   placeholder="example-article"
+                   required>
+
+            <label>Category</label>
+            <select name="topic_slug" required>
+                {% for slug, topic in topics.items() %}
+                    <option value="{{ slug }}"
+                    {% if article and article['topic_slug'] == slug %}selected{% endif %}>
+                        {{ topic.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Short Description</label>
+            <textarea name="excerpt" rows="3" required>{{ article['excerpt'] if article else '' }}</textarea>
+
+            <label>Reading Time (minutes)</label>
+            <input type="number" name="read_time"
+                   value="{{ article['read_time'] if article else 5 }}"
+                   min="1" required>
+
+            <label>Article Content</label>
+            <textarea name="content" rows="12"
+                      placeholder="Write your article here. Separate paragraphs with blank lines."
+                      required>{{ article['content'] if article and article['content'] is string else '' }}</textarea>
+
+            <label class="checkbox-label">
+                <input type="checkbox" name="published" value="1"
+                {% if article and article['published'] %}checked{% endif %}>
+                Publish this article
+            </label>
+
+            <button type="submit">Save Article</button>
+        </form>
+
+        <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+
+    </div>
+</section>
+{% endblock %}
