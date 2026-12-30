@@ -67,7 +67,7 @@ Built using Python and Flask, the platform provides a user-friendly interface wh
 <img width="1885" height="850" alt="image" src="https://github.com/user-attachments/assets/725d5bf3-ae06-4d89-8a9e-d9b8714f7f6d" />
 <img width="1796" height="551" alt="image" src="https://github.com/user-attachments/assets/ed5853dc-564d-46c6-9477-3b1670390c88" />
 <img width="1638" height="782" alt="image" src="https://github.com/user-attachments/assets/6ddec918-7653-4db3-8e8a-5623e5a84cec" />
-<img width="1920" height="1551" alt="image" src="https://github.com/user-attachments/assets/e015f474-4504-481f-8b21-063fe0b4af72" />
+<img width="1920" height="1531" alt="image" src="https://github.com/user-attachments/assets/e015f474-4504-481f-8b21-063fe0b4af72" />
 <img width="1642" height="866" alt="image" src="https://github.com/user-attachments/assets/f805af9c-ccf1-4175-89e6-ce16db12d65b" />
 <img width="1008" height="869" alt="image" src="https://github.com/user-attachments/assets/2e31f22b-a032-43d3-a8fc-977fb3c922e4" />
 
