@@ -59,8 +59,7 @@ Built using Python and Flask, the platform provides a user-friendly interface wh
 ---
 
 ## 🚀 Live Demo
-
-**Coming Soon!**
+https://techscope-8qap.onrender.com
 ---
 
 ## Screenshots
