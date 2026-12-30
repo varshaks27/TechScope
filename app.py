@@ -253,20 +253,23 @@ def initialize_database():
                 json.dumps(article["content"]),
             ))
 
-    # Create the initial administrator if one does not exist.
-    cursor.execute(
-        "SELECT id FROM admins WHERE username = ?",
-        ("admin",)
-    )
+    admin_username = os.environ.get("ADMIN_USERNAME")
+    admin_password = os.environ.get("ADMIN_PASSWORD")
 
-    if cursor.fetchone() is None:
-        cursor.execute("""
-            INSERT INTO admins (username, password_hash)
-            VALUES (?, ?)
-        """, (
-            "admin",
-            generate_password_hash("ChangeMe123!")
-        ))
+    if admin_username and admin_password:
+        cursor.execute(
+            "SELECT id FROM admins WHERE username = ?",
+            (admin_username,)
+        )
+
+        if cursor.fetchone() is None:
+            cursor.execute("""
+                INSERT INTO admins (username, password_hash)
+                VALUES (?, ?)
+            """, (
+                admin_username,
+                generate_password_hash(admin_password)
+            ))
 
     connection.commit()
     connection.close()
